@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Boarding Pass</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+           
+            background: radial-gradient(circle at top, #1e3c72, #2a5298, #0f172a);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        
+        .ticket-card {
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+        }
+
+        
+        .ticket-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(40, 167, 69, 0.35);
+        }
+
+        .airport-code {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1e3d59;
+            letter-spacing: -1px;
+        }
+
+       
+        .ticket-divider {
+            position: relative;
+            height: 1px;
+            border-top: 2px dashed #e2e8f0;
+            margin: 2rem 0;
+        }
+
+        
+        .ticket-divider::before, .ticket-divider::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            width: 24px;
+            height: 24px;
+            background: #111b2e; /* Matches body background color dynamically */
+            border-radius: 50%;
+        }
+        .ticket-divider::before { left: -12px; }
+        .ticket-divider::after { right: -12px; }
+
+        .barcode-strip {
+            height: 50px;
+            background: repeating-linear-gradient(90deg, #000, #000 2px, #fff 2px, #fff 8px);
+            width: 80%;
+            margin: 0 auto;
+            opacity: 0.85;
+        }
+
+        
+        .btn-action {
+            transition: all 0.2s ease;
+        }
+        .btn-action:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        @media print {
+            body { background: #fff; }
+            .no-print { display: none !important; }
+            .ticket-card { box-shadow: none !important; transform: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-xl-7 col-lg-9 col-md-11">
+                
+                <div class="text-center mb-4 no-print">
+                    <div class="d-inline-flex align-items-center bg-success bg-opacity-20 px-4 py-2 rounded-pill border border-success border-opacity-20 shadow">
+                        <span class="fs-5 fw-bold text-white">✓ Booking Confirmed</span>
+                    </div>
+                </div>
+
+                <div class="ticket-card p-0">
+                    
+                    <div class="bg-success text-white p-4 d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4 class="m-0 fw-bold">BOARDING PASS</h4>
+                            <small class="text-white-50 text-uppercase fw-bold">E-Ticket Receipt</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-white text-success px-3 py-2 fw-bold h6 m-0" id="ticketAirline">IndiGo</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 p-sm-5 bg-white">
+                        <div class="row align-items-center text-center g-0 mb-4">
+                            <div class="col-5 text-start">
+                                <span class="d-block small text-muted fw-bold text-uppercase">Departure Point</span>
+                                <div class="airport-code" id="ticketFrom">HYD</div>
+                                <small class="text-secondary d-block text-truncate" id="ticketFromCity">Hyderabad</small>
+                            </div>
+                            <div class="col-2 d-flex align-items-center justify-content-center">
+                                <span class="fs-1 text-success opacity-50">✈</span>
+                            </div>
+                            <div class="col-5 text-end">
+                                <span class="d-block small text-muted fw-bold text-uppercase">Arrival Point</span>
+                                <div class="airport-code" id="ticketTo">MAA</div>
+                                <small class="text-secondary d-block text-truncate" id="ticketToCity">Chennai</small>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 mb-2 text-start">
+                            <div class="col-6 col-sm-3">
+                                <label class="text-muted small d-block fw-bold text-uppercase">Flight Code</label>
+                                <span class="h6 fw-bold text-dark m-0" id="ticketFlightNum">6E-598</span>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <label class="text-muted small d-block fw-bold text-uppercase">Departure Time</label>
+                                <span class="h6 fw-bold text-dark m-0" id="ticketDepTime">17:55</span>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <label class="text-muted small d-block fw-bold text-uppercase">Arrival Time</label>
+                                <span class="h6 fw-bold text-dark m-0" id="ticketArrTime">19:10</span>
+                            </div>
+                            <div class="col-6 col-sm-3">
+                                <label class="text-muted small d-block fw-bold text-uppercase">Seat / Gate</label>
+                                <span class="h6 fw-bold text-success m-0">12C / G-04</span>
+                            </div>
+                        </div>
+
+                        <div class="ticket-divider"></div>
+
+                        <div class="row align-items-center g-3">
+                            <div class="col-sm-6 text-start">
+                                <label class="text-muted small d-block fw-bold text-uppercase">Booking Reference ID</label>
+                                <strong class="text-dark font-monospace" id="ticketReference">PNR-LOADING</strong>
+                                <small class="d-block text-muted mt-1">Status: <span class="text-success fw-bold">CONFIRMED</span></small>
+                            </div>
+                            <div class="col-sm-6 text-end">
+                                <label class="text-muted small d-block fw-bold text-uppercase">Total Amount Paid</label>
+                                <h3 class="text-success fw-bold m-0" id="ticketPrice">$0.00</h3>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-5 pt-3">
+                            <div class="barcode-strip mb-2"></div>
+                            <small class="text-muted font-monospace small">ELECTRONIC SYSTEM PASS VERIFICATION CODE</small>
+                        </div>
+                    </div>
+
+                    <div class="bg-light p-4 text-center d-flex gap-3 justify-content-center border-top no-print">
+                        <button class="btn btn-outline-secondary px-4 py-2 btn-action" onclick="window.print()">🖨️ Print Boarding Pass</button>
+                        <a href="index.html" class="btn btn-success px-5 py-2 fw-bold btn-action">Return to Dashboard</a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            const fromCity = urlParams.get('from') || 'Hyderabad';
+            const toCity = urlParams.get('to') || 'Destination';
+            const airline = urlParams.get('airline') || 'IndiGo';
+            const flightCode = urlParams.get('flightNum') || 'N/A';
+            const baseCost = parseFloat(urlParams.get('price')) || 0;
+            const finalFareTotal = baseCost + Math.floor(baseCost * 0.12);
+
+            
+            document.getElementById("ticketAirline").textContent = airline;
+            document.getElementById("ticketFlightNum").textContent = flightCode;
+            document.getElementById("ticketFrom").textContent = fromCity.substring(0, 3).toUpperCase();
+            document.getElementById("ticketFromCity").textContent = fromCity;
+            document.getElementById("ticketTo").textContent = toCity.substring(0, 3).toUpperCase();
+            document.getElementById("ticketToCity").textContent = toCity;
+            document.getElementById("ticketDepTime").textContent = urlParams.get('dep') || 'N/A';
+            document.getElementById("ticketArrTime").textContent = urlParams.get('arr') || 'N/A';
+            document.getElementById("ticketPrice").textContent = `$${finalFareTotal}`;
+
+            
+            const randomId = "PNR-" + Math.random().toString(36).substring(2, 8).toUpperCase() + "X";
+            document.getElementById("ticketReference").textContent = randomId;
+        });
+    </script>
+</body>
+</html>
