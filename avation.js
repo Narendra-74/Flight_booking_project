@@ -11,7 +11,7 @@ document.querySelector("form").addEventListener("submit", function(event){
         return; // Stops execution right here
     }
 
-    const apiUrl = "https://api.flightapi.io/schedule/v2/6a167ea1891ea6627c2f5bef?mode=dep&iata=HYD&year=2026&month=5&day=27&page=4";
+    const apiUrl = "https://api.flightapi.io/schedule/v2/6a199e2650949e628931e851?mode=dep&iata=hyd&year=2026&month=5&day=30&page=4";
     
     // FETCH API
     fetch(apiUrl)
